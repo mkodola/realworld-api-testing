@@ -1,0 +1,524 @@
+{
+  "graphId": null,
+  "name": "Oblíbení článku (POST /articles/{slug}/favorite)",
+  "description": "Procesní diagram – přidání článku do oblíbených. JWT filtr rozlišuje chybějící header od neplatného tokenu. Přidána kontrola idempotence: pokud uživatel článek již oblíbil, vrátí se 200 OK bez vytvoření duplicitního záznamu.",
+  "publishStatus": 0,
+  "folderId": null,
+  "ownerId": null,
+  "readUsersIds": [],
+  "categories": [],
+  "start": {
+    "innerId": 1,
+    "description": "",
+    "name": "START",
+    "x": 0,
+    "y": -20,
+    "categories": [],
+    "attributes": [],
+    "viewModifier": {
+      "priority": 1,
+      "nodeSize": "default",
+      "nodeFillColor": "default",
+      "nodeOutlineColor": "default",
+      "edgeColor": "default",
+      "label": null
+    }
+  },
+  "nodes": [
+    {
+      "innerId": 2,
+      "description": "Klient odešle POST /articles/{slug}/favorite s hlavičkou Authorization.",
+      "name": "POST /favorite",
+      "x": 0,
+      "y": 100,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 3,
+      "description": "JwtTokenFilter zkontroluje přítomnost a platnost JWT tokenu. Rozlišuje tři větve: chybí header, neplatný token, platný token.",
+      "name": "JwtTokenFilter",
+      "x": 0,
+      "y": 230,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 4,
+      "description": "Hlavička Authorization zcela chybí v požadavku.",
+      "name": "401 (chybí header)",
+      "x": -330,
+      "y": 380,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 5,
+      "description": "Token je přítomen, ale je neplatný nebo vypršel.",
+      "name": "401 (neplatný token)",
+      "x": -160,
+      "y": 380,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 6,
+      "description": "Token je platný – požadavek pokračuje do ArticleFavoriteApi.",
+      "name": "ArticleFavoriteApi",
+      "x": 0,
+      "y": 380,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 7,
+      "description": "ArticleQueryService.findBySlug(slug, null) vyhledá článek dle slugu v databázi.",
+      "name": "findBySlug(slug)",
+      "x": 0,
+      "y": 510,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 8,
+      "description": "Článek se zadaným slugem v databázi neexistuje.",
+      "name": "404 Not Found",
+      "x": -230,
+      "y": 640,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 9,
+      "description": "ArticleFavoritesReadService.isUserFavorite() zjistí, zda tento uživatel již tento článek oblíbil.",
+      "name": "Kontrola: již oblíbený?",
+      "x": 0,
+      "y": 640,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 10,
+      "description": "Uživatel tento článek již oblíbil – operace je idempotentní, vrátí se aktuální stav bez nového záznamu.",
+      "name": "200 OK (idempotent)",
+      "x": -230,
+      "y": 770,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 11,
+      "description": "Uživatel článek ještě neoblíbil – ArticleFavoriteRepository.save() vytvoří nový záznam ArticleFavorite(articleId, userId).",
+      "name": "FavoriteRepository.save()",
+      "x": 0,
+      "y": 770,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 12,
+      "description": "ArticleQueryService.findBySlug(slug, currentUser) načte aktualizovaná data článku s novým počtem oblíbení.",
+      "name": "findBySlug(user)",
+      "x": 0,
+      "y": 900,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 13,
+      "description": "Klientovi se vrátí HTTP 200 OK s ArticleData (favorited=true, favoritesCount+1).",
+      "name": "200 OK (favorited=true)",
+      "x": 0,
+      "y": 1030,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 14,
+      "description": "Konec procesu – všechny větve (úspěšné i chybové) zde končí.",
+      "name": "END",
+      "x": 0,
+      "y": 1160,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    }
+  ],
+  "edges": [
+    {
+      "innerId": 1,
+      "description": "",
+      "source": 1,
+      "target": 2,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 2,
+      "description": "",
+      "source": 2,
+      "target": 3,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 3,
+      "description": "Hlavička Authorization zcela chybí.",
+      "source": 3,
+      "target": 4,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "chybí header"
+      }
+    },
+    {
+      "innerId": 4,
+      "description": "Token přítomen, ale neplatný nebo expirovaný.",
+      "source": 3,
+      "target": 5,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "neplatný token"
+      }
+    },
+    {
+      "innerId": 5,
+      "description": "Token je platný a aktivní.",
+      "source": 3,
+      "target": 6,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "platný token"
+      }
+    },
+    {
+      "innerId": 6,
+      "description": "",
+      "source": 6,
+      "target": 7,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 7,
+      "description": "Artikel se zadaným slugem neexistuje.",
+      "source": 7,
+      "target": 8,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "článek nenalezen"
+      }
+    },
+    {
+      "innerId": 8,
+      "description": "Artikel nalezen – přechod na kontrolu idempotence.",
+      "source": 7,
+      "target": 9,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "článek nalezen"
+      }
+    },
+    {
+      "innerId": 9,
+      "description": "Uživatel tento článek již oblíbil – idempotentní odpověď.",
+      "source": 9,
+      "target": 10,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "již oblíbeno"
+      }
+    },
+    {
+      "innerId": 10,
+      "description": "Uživatel článek ještě neoblíbil – vytvoří se nový záznam.",
+      "source": 9,
+      "target": 11,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": "nový favorit"
+      }
+    },
+    {
+      "innerId": 11,
+      "description": "",
+      "source": 11,
+      "target": 12,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 12,
+      "description": "",
+      "source": 12,
+      "target": 13,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 13,
+      "description": "Úspěšná cesta (nový favorit) – proces ukončen.",
+      "source": 13,
+      "target": 14,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 14,
+      "description": "Chybějící Authorization header – proces ukončen.",
+      "source": 4,
+      "target": 14,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 15,
+      "description": "Neplatný nebo expirovaný token – proces ukončen.",
+      "source": 5,
+      "target": 14,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 16,
+      "description": "Článek nenalezen (404) – proces ukončen.",
+      "source": 8,
+      "target": 14,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    },
+    {
+      "innerId": 17,
+      "description": "Idempotentní odpověď (již oblíbeno) – proces ukončen.",
+      "source": 10,
+      "target": 14,
+      "categories": [],
+      "attributes": [],
+      "viewModifier": {
+        "priority": 1,
+        "nodeSize": "default",
+        "nodeFillColor": "default",
+        "nodeOutlineColor": "default",
+        "edgeColor": "default",
+        "label": null
+      }
+    }
+  ]
+}
