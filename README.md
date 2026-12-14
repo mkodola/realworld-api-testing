@@ -1,3 +1,10 @@
+## About this repository
+Semester project for Software Testing (TS1) at ČVUT FEL. The application under test is the open-source [RealWorld Spring Boot example](https://github.com/gothinkster/spring-boot-realworld-example-app) (MIT licence, see LICENSE). Our work: [TestStrategy.md](TestStrategy.md), [TestScenarios.md](TestScenarios.md) (equivalence classes, boundary values) and the unit and integration tests in `src/test/java/io/spring/unit` and `src/test/java/io/spring/integration` (JUnit 5, Mockito).
+
+Migrated from gitlab.fel.cvut.cz/kodolmyk/ts1_semestralni_prace with full history.
+
+---
+
 # ![RealWorld Example App using Kotlin and Spring](example-logo.png)
 
 [![Actions](https://github.com/gothinkster/spring-boot-realworld-example-app/workflows/Java%20CI/badge.svg)](https://github.com/gothinkster/spring-boot-realworld-example-app/actions)
